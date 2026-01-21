@@ -1,0 +1,151 @@
+{
+  "name": "comment24/7",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## comment",
+        "height": 336,
+        "width": 928
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "96968a48-bc22-465b-a031-f874fb8765d0",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c0d125bc-48ca-43c5-a807-978e7bd700bd",
+              "leftValue": "={{ $json.changes[0].value.from.id }}",
+              "rightValue": "100921606299250",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        176,
+        16
+      ],
+      "id": "9bdb494e-fbc6-452d-8b30-34d915b0e7a1",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "appId": "1962032401862118",
+        "object": "page",
+        "fields": [
+          "feed"
+        ],
+        "options": {
+          "includeValues": true
+        }
+      },
+      "type": "n8n-nodes-base.facebookTrigger",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        16
+      ],
+      "id": "599aa9e7-a569-43da-b130-40e9f33aadd4",
+      "name": "Facebook Trigger",
+      "webhookId": "acabc223-e18e-49d9-9578-b5e00d74afc2",
+      "credentials": {
+        "facebookGraphAppApi": {
+          "id": "PkwrWRQQHYct05mt",
+          "name": "Facebook Graph (App) account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Facebook Trigger').item.json.changes[0].value.comment_id }}/comments",
+        "sendQuery": true,
+        "specifyQuery": "=keypair",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQpI21lvzfR2xWcu8JQ3vR6GakNcuekwNEzCnAX0ANB3sj9xMkeZCuqLoumRFC07JPSgslmkYlyF2iCZC4TMdacx2VkPZCuPfHZC1rDZBlTaWIwxvUUcXwGMcfnr06Nlo0lWqBuyhp3CAZCiD1vRqqmG7QzAnThHCzKPkkpUXKkIqlQMEM6pYduwZCdnxS3V"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "💎 Đức Phương Medical xin chào Quý khách! Chúng tôi chuyên cung cấp giường bệnh y tế, thiết bị chăm sóc & phục hồi sức khỏe chính hãng – bảo hành đầy đủ. 👉 Quý khách vui lòng để lại số điện thoại hoặc inbox Fanpage để được tư vấn chi tiết và báo giá chính xác nhất ạ! 🥰 📲 Hotline: 0938.062.808 – 0937.043.808 🌐 https://ducphuongmedical.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        480,
+        0
+      ],
+      "id": "70f79c51-07b5-4c67-addf-911074b08327",
+      "name": "Dụng Cụ y Tế"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Dụng Cụ y Tế",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "5a4c3631-7441-4785-9774-050bbf69bbbf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8cd9b3f76a8fed8b2eacc9eb6f1d6762be863813188a494bfe76fd8b617dc430"
+  },
+  "id": "0G4FA2Qpa2kj0otDEdCp0",
+  "tags": []
+}

@@ -1,0 +1,220 @@
+{
+  "name": "comment_SP",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## comment",
+        "height": 480,
+        "width": 1552
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "d26f18dc-2c1d-493b-9a1b-5acc60e3104f",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        64,
+        160
+      ],
+      "id": "4c4ef0b9-b03e-46f6-90f1-4cd3c3604492",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "minutes"
+      },
+      "id": "ea73e2fa-abc2-465f-89f4-b87f0a14c76f",
+      "name": "Wait 2 Phut",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [
+        256,
+        160
+      ],
+      "webhookId": "c0f62e63-7292-45d4-ae68-7fb4728da47c"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1pe1G2D_f48-9nBasen1zzF_DOBmi1HdUQAVp-UGKWuE/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 799788189,
+          "mode": "list",
+          "cachedResultName": "Sheet3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pe1G2D_f48-9nBasen1zzF_DOBmi1HdUQAVp-UGKWuE/edit#gid=799788189"
+        },
+        "options": {}
+      },
+      "id": "70f68aee-88d6-48fc-8cb6-73583c067499",
+      "name": "Lay Sheet 3",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        480,
+        160
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "0o1WXk15C7JngpkF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "4cfbaf03-5159-417b-9a4e-9660c0800fc1",
+      "name": "Chia Tung Dong",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        736,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('When Executed by Another Workflow').first().json.fb_post_id }}/comments",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{ $json.SP }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('When Executed by Another Workflow').first().json.fb_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ad61d12b-17c1-4afd-a7c7-1eaea3e684c0",
+      "name": "Post Comment FB",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1040,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "minutes"
+      },
+      "id": "8c29b8e9-93e7-4d36-9c7a-32fbd1b01b64",
+      "name": "Wait 10 Phut",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [
+        1296,
+        176
+      ],
+      "webhookId": "e903e2ae-3a11-4fe3-957b-30d022b40b6d"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Wait 2 Phut",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2 Phut": {
+      "main": [
+        [
+          {
+            "node": "Lay Sheet 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lay Sheet 3": {
+      "main": [
+        [
+          {
+            "node": "Chia Tung Dong",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chia Tung Dong": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Post Comment FB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Comment FB": {
+      "main": [
+        [
+          {
+            "node": "Wait 10 Phut",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 10 Phut": {
+      "main": [
+        [
+          {
+            "node": "Chia Tung Dong",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "51d3be93-62c9-4a18-ad90-16bd7aa761d5",
+  "meta": {
+    "instanceId": "8cd9b3f76a8fed8b2eacc9eb6f1d6762be863813188a494bfe76fd8b617dc430"
+  },
+  "id": "00f4-CZ1OQxZWUIsCYiVg",
+  "tags": []
+}

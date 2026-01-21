@@ -1,0 +1,2199 @@
+{
+  "name": "Blotato Posting",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 7-21 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        1152,
+        1008
+      ],
+      "id": "86740dba-7895-46e6-b2ba-e78dc9ee2d56",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1pe1G2D_f48-9nBasen1zzF_DOBmi1HdUQAVp-UGKWuE/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trang tính1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pe1G2D_f48-9nBasen1zzF_DOBmi1HdUQAVp-UGKWuE/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "Ready To Post"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1872,
+        1104
+      ],
+      "id": "c0b150ad-3f6a-4560-98a4-4b38bbdd69f9",
+      "name": "Get Media URL",
+      "credentials": {
+        "googleApi": {
+          "id": "0o1WXk15C7JngpkF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1pe1G2D_f48-9nBasen1zzF_DOBmi1HdUQAVp-UGKWuE/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Check Lịch').first().json.chon_sheet == 'Sheet 2' ? 'Sheet2' : 'Sheet1' }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Code in JavaScript').first().json.row_number }}",
+            "Status": "Posted"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Media URL",
+              "displayName": "Media URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        912,
+        -240
+      ],
+      "id": "4ed4aad6-fbbd-4f09-8de7-3ba918b3b4da",
+      "name": "Done",
+      "credentials": {
+        "googleApi": {
+          "id": "0o1WXk15C7JngpkF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Nền tảng mạng xã hội",
+        "height": 3196,
+        "width": 5196,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        816,
+        -576
+      ],
+      "id": "db3f8049-cec2-47db-b7c7-8e9352b6fec5",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Đánh dấu đã Post",
+        "height": 256,
+        "width": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        848,
+        -336
+      ],
+      "id": "00b50d08-7b52-4fcf-9aca-1fb55d3c4086",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1pe1G2D_f48-9nBasen1zzF_DOBmi1HdUQAVp-UGKWuE/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Check Lịch').first().json.chon_sheet == 'Sheet 2' ? 'Sheet2' : 'Sheet1' }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Code in JavaScript').first().json.row_number }}",
+            "Status": "Posted"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Media URL",
+              "displayName": "Media URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        912,
+        2416
+      ],
+      "id": "ff2002a3-e72c-4587-a69a-c31aa12bd461",
+      "name": "Error",
+      "credentials": {
+        "googleApi": {
+          "id": "0o1WXk15C7JngpkF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Đánh dấu lỗi",
+        "height": 224,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        864,
+        2352
+      ],
+      "id": "80790ea6-8ea7-446b-9287-2c6a6d24e7c0",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Đăng video facebock",
+        "height": 304,
+        "width": 1056,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2768,
+        2064
+      ],
+      "typeVersion": 1,
+      "id": "0fb51372-4c8a-4bbd-b29b-e090fee0dbea",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/1147117285409202/videos",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQrorZB4OeATVhfjWKZAhVI7X54fiW9pHpob2W3hAOV1rcBIS6zHLCj1cKzzWkbRp7xvMi4Sdli2ilvExw4Q9lBfmSsbAaGDmTablu9aRt2kavUxyayzGDDCAWbrpbDkevB6YiUfQLCKjeztGExsXAZC8wkbNDZCWX7ePWCsotHlyYXRuSLhVh7wXn1O0"
+            },
+            {
+              "name": "published",
+              "value": "true"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('Get Media URL').item.json.caption }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3648,
+        2128
+      ],
+      "id": "305bb877-d708-4fd1-b405-ea46250605fd",
+      "name": "upload video Dụng Cụ Y Tế ",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lấy tất cả dữ liệu\nconst items = $input.all();\nconst results = [];\n\n// CHỈ XỬ LÝ DÒNG ĐẦU TIÊN (Chặn spam)\nif (items.length > 0) {\n  const item = items[0]; \n  const json = item.json;\n\n  // 1. LẤY CAPTION\n  const caption = json['caption'] || json['noi_dung_caption'] || json['Caption'] || json['content'] || \"..\";\n\n  // 2. LOGIC TÁCH ẢNH TỪ ALBUM\n  const keys = Object.keys(json);\n  const isAlbum = keys.some(key => key.includes('Media URL') && key.includes('1'));\n\n  if (isAlbum) {\n    // === NẾU LÀ ALBUM ===\n    const col1 = keys.find(k => k.includes('Media URL') && !k.includes('1') && !k.includes('2') && !k.includes('3')) || 'Media URL';\n    const col2 = keys.find(k => k.includes('Media URL') && k.includes('1'));\n    const col3 = keys.find(k => k.includes('Media URL') && k.includes('2'));\n    const col4 = keys.find(k => k.includes('Media URL') && k.includes('3'));\n\n    const links = [json[col1], json[col2], json[col3], json[col4]];\n\n    links.forEach((link, index) => {\n      // --- KHẮC PHỤC LỖI #N/A TẠI ĐÂY ---\n      // Chỉ xử lý nếu có link VÀ link phải bắt đầu bằng \"http\"\n      // (Nó sẽ tự động loại bỏ các ô bị lỗi #N/A hoặc ô trống)\n      if (link && link.toString().startsWith('http')) { \n        results.push({\n          json: {\n            ...json, \n            link_can_tai: link,\n            mediaType: 'album',\n            id_anh: index + 1,\n            final_caption: caption\n          }\n        });\n      }\n    });\n\n  } else {\n    // === NẾU LÀ VIDEO ===\n    results.push({\n      json: {\n        ...json,\n        link_can_tai: json['Media URL'],\n        mediaType: 'video',\n        final_caption: caption\n      }\n    });\n  }\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1888,
+        1392
+      ],
+      "id": "68718f89-05ce-4a05-b814-ce9e35d3da55",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d93e449d-4607-47aa-95cd-cc2e61399a3d",
+              "leftValue": "={{ $('Code in JavaScript').item.json.mediaType }}",
+              "rightValue": "album",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2288,
+        1696
+      ],
+      "id": "9d62eecd-0b3a-4bdb-bc44-f6ce35a29327",
+      "name": "If Phần Loại"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Get Media URL').item.json[\"Media URL\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2496,
+        1968
+      ],
+      "id": "9e5c7b11-af72-4411-b233-adb4fdd7debe",
+      "name": "tải video",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "content": "## Tải Video",
+        "height": 240
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2432,
+        1904
+      ],
+      "typeVersion": 1,
+      "id": "43fd696a-5573-4276-ab61-4340712035a8",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## Tải Hình Căn Hộ",
+        "height": 416,
+        "width": 832
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2416,
+        1296
+      ],
+      "typeVersion": 1,
+      "id": "8e91d3e7-9ba6-44ab-8ee3-5d8b72ed7151",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2512,
+        1440
+      ],
+      "id": "d602539c-120d-4b60-a1a4-1f9085c55d97",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4784c631-5f79-4405-8121-2bc29f291df9",
+              "leftValue": "={{ $json.isError }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1904,
+        1680
+      ],
+      "id": "5afd19da-4aba-431e-84e2-f147a0f8db4d",
+      "name": "IF Kiểm Tra Lỗi"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.link_can_tai }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2848,
+        1456
+      ],
+      "id": "090b2495-c2f2-412a-9ece-22379668fa06",
+      "name": "Tải Từng Hình"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/100921606299250/videos",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQtZC4MBXL6X69fZA1VmiTkQGwrjuj7VGY2j86J6YmfXpyaSu8cMaFinpp9FPYWjSg7teKZBI9EkQ3EmNsGJlELydz4eT4a22dVvgYfLi0B1oqaseaNUlaMthsefvkK06VGhO8LqoDgnLQLOXJlrjEWpcqqFl8KuoDhHrI8hxXeSddpYGIIaAYZCZCuW0ZD"
+            },
+            {
+              "name": "published",
+              "value": "true"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('Get Media URL').item.json.caption }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3344,
+        2128
+      ],
+      "id": "6b3c7be3-2279-4ad7-96ea-5140de4974bb",
+      "name": "upload video Thiết Bị Y Tế ",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// 1. Lấy danh sách ID ảnh (Giữ nguyên)\nconst mediaIds = items.map(item => {\n  const id = item.json.id || item.json.data?.id;\n  return { \"media_fbid\": id };\n});\n\n// 2. SỬA CHỖ NÀY: Lấy caption trực tiếp từ node \"tải text caption\"\n// (Chúng ta dùng lệnh $() để gọi dữ liệu từ node cũ)\nlet caption = \"Album ảnh mới\"; // Mặc định\ntry {\n    // Gọi về node gốc để lấy caption\n    // Dùng .first() là được vì tất cả ảnh trong đợt này đều chung 1 caption\n    const sourceData = $('Code in JavaScript').first().json;\n    \n    if (sourceData.final_caption) {\n        caption = sourceData.final_caption;\n    }\n}catch (error) {\n    // Nếu không tìm thấy thì giữ nguyên mặc định\n}\n\nreturn [{\n  json: {\n    final_caption: caption,\n    attached_media: mediaIds\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2768,
+        1312
+      ],
+      "id": "05c6489a-e84d-438c-ad26-8381542db151",
+      "name": "Gộm ID"
+    },
+    {
+      "parameters": {
+        "content": "## Hẹn lịch đăng video\nGiangxAI",
+        "height": 1156,
+        "width": 1096,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        864
+      ],
+      "id": "4c178eb3-4708-4be0-8192-14f9dac80b23",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Tải Hình Hạt Đẹp",
+        "height": 416,
+        "width": 832
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2416,
+        800
+      ],
+      "typeVersion": 1,
+      "id": "1d4f1581-7cad-432e-9c43-f29d499dbbf2",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2528,
+        960
+      ],
+      "id": "d11ca65a-6b35-40aa-bad7-2aa8bcc05120",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.link_can_tai }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2864,
+        976
+      ],
+      "id": "1152dfc0-1900-4c71-a45f-683e370e2b9c",
+      "name": "Tải Từng Hình1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// 1. Lấy danh sách ID ảnh đã upload (Giữ nguyên)\nconst mediaIds = items.map(item => {\n  // Lấy ID từ kết quả Facebook trả về\n  const id = item.json.id || item.json.data?.id;\n  return { \"media_fbid\": id };\n});\n\n// 2. LẤY CAPTION TRỰC TIẾP TỪ NGUỒN (Code in JavaScript)\n// Vì ở bước trước mình đã gắn \"final_caption\" vào từng tấm ảnh rồi\nlet caption = \"Album ảnh mới\"; // Giá trị mặc định\ntry {\n    // Gọi về node gốc để lấy caption\n    // Dùng .first() là được vì tất cả ảnh trong đợt này đều chung 1 caption\n    const sourceData = $('Code in JavaScript').first().json;\n    \n    if (sourceData.final_caption) {\n        caption = sourceData.final_caption;\n    }\n} catch (error) {\n    // Nếu lỗi thì giữ nguyên mặc định\n}\n\n// 3. Trả kết quả ra để node sau đăng bài\nreturn [{\n  json: {\n    final_caption: caption,\n    attached_media: mediaIds\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2720,
+        832
+      ],
+      "id": "41f9f884-2c17-427c-add9-bae9cb08f3c7",
+      "name": "Gộm ID1"
+    },
+    {
+      "parameters": {
+        "content": "## Tải Hình Hạt Đẹp",
+        "height": 416,
+        "width": 832
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2416,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "ce4527b4-8b20-49fb-8479-d044cf45970b",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2480,
+        400
+      ],
+      "id": "626652f9-8c24-4c4b-8eb2-2785ae11e7a1",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.link_can_tai }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2816,
+        416
+      ],
+      "id": "d4256e13-7dc0-480a-9e07-039dcb050611",
+      "name": "Tải Từng Hình2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// 1. Lấy danh sách ID ảnh (Giữ nguyên)\nconst mediaIds = items.map(item => {\n  const id = item.json.id || item.json.data?.id;\n  return { \"media_fbid\": id };\n});\n\n// 2. SỬA CHỖ NÀY: Lấy caption trực tiếp từ node \"tải text caption\"\n// (Chúng ta dùng lệnh $() để gọi dữ liệu từ node cũ)\nlet caption = \"Album ảnh mới\"; // Mặc định\ntry {\n    // Gọi về node gốc để lấy caption\n    // Dùng .first() là được vì tất cả ảnh trong đợt này đều chung 1 caption\n    const sourceData = $('Code in JavaScript').first().json;\n    \n    if (sourceData.final_caption) {\n        caption = sourceData.final_caption;\n    }\n} catch (error) {\n    // Nếu không tìm thấy thì giữ nguyên mặc định\n}\n\nreturn [{\n  json: {\n    final_caption: caption,\n    attached_media: mediaIds\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2656,
+        256
+      ],
+      "id": "69c8f97f-3cd2-4642-a69f-bf1be50b6992",
+      "name": "Gộm ID2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/me/photos",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQtZC4MBXL6X69fZA1VmiTkQGwrjuj7VGY2j86J6YmfXpyaSu8cMaFinpp9FPYWjSg7teKZBI9EkQ3EmNsGJlELydz4eT4a22dVvgYfLi0B1oqaseaNUlaMthsefvkK06VGhO8LqoDgnLQLOXJlrjEWpcqqFl8KuoDhHrI8hxXeSddpYGIIaAYZCZCuW0ZD"
+            },
+            {
+              "name": "published",
+              "value": "false"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3088,
+        416
+      ],
+      "id": "ffaa9d4a-6ee6-4f1d-ab97-61676b7c5a1f",
+      "name": "Upload Ẩn Thiết Bị Y Tế"
+    },
+    {
+      "parameters": {
+        "content": "## Tải Hình Hạt Đẹp",
+        "height": 416,
+        "width": 832
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2416,
+        -336
+      ],
+      "typeVersion": 1,
+      "id": "3ee032f5-89dd-4c37-9abc-3eab2d62f4b7",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2496,
+        -144
+      ],
+      "id": "040b1d8f-ff9c-427f-9e3e-64d7c43b1bd2",
+      "name": "Loop Over Items3"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.link_can_tai }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2816,
+        -128
+      ],
+      "id": "71c41e58-7531-4630-a0b4-73787af83472",
+      "name": "Tải Từng Hình3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// 1. Lấy danh sách ID ảnh (Giữ nguyên)\nconst mediaIds = items.map(item => {\n  const id = item.json.id || item.json.data?.id;\n  return { \"media_fbid\": id };\n});\n\n// 2. SỬA CHỖ NÀY: Lấy caption trực tiếp từ node \"tải text caption\"\n// (Chúng ta dùng lệnh $() để gọi dữ liệu từ node cũ)\nlet caption = \"Album ảnh mới\"; // Mặc định\ntry {\n    // Gọi về node gốc để lấy caption\n    // Dùng .first() là được vì tất cả ảnh trong đợt này đều chung 1 caption\n    const sourceData = $('Code in JavaScript').first().json;\n    \n    if (sourceData.final_caption) {\n        caption = sourceData.final_caption;\n    }\n}catch (error) {\n    // Nếu không tìm thấy thì giữ nguyên mặc định\n}\n\nreturn [{\n  json: {\n    final_caption: caption,\n    attached_media: mediaIds\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2752,
+        -272
+      ],
+      "id": "75364bde-68c4-42de-9a39-0def04fba54d",
+      "name": "Gộm ID3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/me/photos",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQrorZB4OeATVhfjWKZAhVI7X54fiW9pHpob2W3hAOV1rcBIS6zHLCj1cKzzWkbRp7xvMi4Sdli2ilvExw4Q9lBfmSsbAaGDmTablu9aRt2kavUxyayzGDDCAWbrpbDkevB6YiUfQLCKjeztGExsXAZC8wkbNDZCWX7ePWCsotHlyYXRuSLhVh7wXn1O0"
+            },
+            {
+              "name": "published",
+              "value": "false"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3056,
+        -128
+      ],
+      "id": "bcc49df5-7a7b-4a8c-9736-d62c58770662",
+      "name": "Upload Ẩn Dụng Cụ Y Tế1"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1pe1G2D_f48-9nBasen1zzF_DOBmi1HdUQAVp-UGKWuE/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1860256460,
+          "mode": "list",
+          "cachedResultName": "Trang tính2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pe1G2D_f48-9nBasen1zzF_DOBmi1HdUQAVp-UGKWuE/edit#gid=1860256460"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "Ready To Post"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1872,
+        912
+      ],
+      "id": "0605203b-dc6b-4bd3-aa69-c3781dc432e1",
+      "name": "Get Media URL album",
+      "credentials": {
+        "googleApi": {
+          "id": "0o1WXk15C7JngpkF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5887e024-1670-4080-b787-e5a7b4640a34",
+              "leftValue": "={{ $json.chon_sheet }}",
+              "rightValue": "Sheet 2",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1584,
+        1008
+      ],
+      "id": "dbb448be-d540-449b-9c20-ded681aaaf65",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/me/feed",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQtZC4MBXL6X69fZA1VmiTkQGwrjuj7VGY2j86J6YmfXpyaSu8cMaFinpp9FPYWjSg7teKZBI9EkQ3EmNsGJlELydz4eT4a22dVvgYfLi0B1oqaseaNUlaMthsefvkK06VGhO8LqoDgnLQLOXJlrjEWpcqqFl8KuoDhHrI8hxXeSddpYGIIaAYZCZCuW0ZD"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": {{ JSON.stringify($json.final_caption) }},\n  \"attached_media\": {{ JSON.stringify($json.attached_media) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2992,
+        256
+      ],
+      "id": "4828af35-283f-42be-b556-7dfaf74e2d4f",
+      "name": "upload hinh Thiết BI Y Tế",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/me/feed",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQrorZB4OeATVhfjWKZAhVI7X54fiW9pHpob2W3hAOV1rcBIS6zHLCj1cKzzWkbRp7xvMi4Sdli2ilvExw4Q9lBfmSsbAaGDmTablu9aRt2kavUxyayzGDDCAWbrpbDkevB6YiUfQLCKjeztGExsXAZC8wkbNDZCWX7ePWCsotHlyYXRuSLhVh7wXn1O0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": {{ JSON.stringify($json.final_caption) }},\n  \"attached_media\": {{ JSON.stringify($json.attached_media) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3024,
+        -272
+      ],
+      "id": "2ff43a51-4952-4a77-8a31-be44bd1c2737",
+      "name": "upload hinh Dụng Cụ Y Tế",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Cấu hình lịch (Giữ nguyên)\nconst lichDangBai = {\n  7:  ['Video'],\n  8:  ['Text+san_pham'],\n  9:  ['Video'],\n  10: ['Text+san_pham'],\n  11: ['Video'],\n  12: ['Text+san_pham'],\n  13: ['Video'],\n  14: ['Text+san_pham'], // Giờ này là Album\n  15: ['Video'],\n  16: ['Text+san_pham'],\n  17: ['Video'],\n  18: ['Text+san_pham'],\n  19: ['Video'],\n  21: ['Video']\n};\n\n// 2. Lấy giờ VN\nconst now = new Date().toLocaleString(\"en-US\", {timeZone: \"Asia/Ho_Chi_Minh\"});\nconst currentHour = new Date(now).getHours();\n\n// 3. Logic mới: Chỉ cần biết Giờ này dùng Sheet nào, Loại gì\n// Mặc định là Video (Sheet 1)\nlet chonSheet = \"Sheet 1\";\nlet loaiMedia = \"video\";\n\n// Nếu giờ hiện tại nằm trong danh sách đăng Album (Text+san_pham)\nconst danhSachCanDang = lichDangBai[currentHour] || [];\nif (danhSachCanDang.includes('Text+san_pham')) {\n    chonSheet = \"Sheet 2\";\n    loaiMedia = \"album\";\n}\n\nreturn [{\n    json: {\n        gio_hien_tai: currentHour,\n        chon_sheet: chonSheet,\n        loai_media: loaiMedia // Biến quan trọng để Code sau sử dụng\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        1008
+      ],
+      "id": "7c105921-9efd-4ed5-897a-fd3d496d3d7f",
+      "name": "Check Lịch"
+    },
+    {
+      "parameters": {
+        "content": "## Lưu ID",
+        "height": 1072
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4000,
+        -192
+      ],
+      "typeVersion": 1,
+      "id": "498a973f-8fa5-483b-9eba-2010df8fa5ad",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## Comment",
+        "height": 288,
+        "width": 304
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4864,
+        736
+      ],
+      "typeVersion": 1,
+      "id": "2032ec89-1626-4498-9b11-018c10fa019d",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "## Lưu ID",
+        "height": 1136
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4000,
+        1008
+      ],
+      "typeVersion": 1,
+      "id": "ec87831b-4745-4bb2-b819-2a7be6163f28",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "00f4-CZ1OQxZWUIsCYiVg",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/00f4-CZ1OQxZWUIsCYiVg",
+          "cachedResultName": "comment_SP"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        4976,
+        816
+      ],
+      "id": "5f53ff1c-f7c1-411a-8a29-01e820fdafc3",
+      "name": "Call 'comemt' (Chính)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7ad2730-1e70-4353-b302-f1cbefb1296b",
+              "name": "fb_post_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "ce51077d-de89-46ba-938b-31ecb9ca3664",
+              "name": "fb_token",
+              "value": "EAAMzyT84iH0BQYIbNqOSy3w0417fdiEVFPqmt9eZCHBFwjJ20krxfRixWZAej4LzMg3IVG0CRvmH2L70okSzOsubtTBr7OWV2lfUYguu4W0B4ZB2S0ZCZCZAUhlx19bMBcitA94P09XHJpDZCb0akPpnyvjJTQcMkAXZAqVroU91kUDITByZAkm8mVTIUYZCXYgtGrZBnPE",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4064,
+        -128
+      ],
+      "id": "726008dc-7474-41a1-a390-3f16269cfb3e",
+      "name": "Edit Fields Dụng Cụ y Tế(hinh)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7ad2730-1e70-4353-b302-f1cbefb1296b",
+              "name": "fb_post_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "ce51077d-de89-46ba-938b-31ecb9ca3664",
+              "name": "fb_token",
+              "value": "EAAMzyT84iH0BQSQYUaEwGez8iJHZArfZB56wRhSYGGnZCsdSLk1nzOZAE0ZBbkQfh9jYbwIR2PtUJBLdjROI9uvyzanEctKX2hgN8ZCYbe24hEX9LWSWaCvsfN5VsFtXOaOgEM9lxfLi0ZBfcP3aooqBIFR7B0ZCsnh1zLclvqgMKxl1SE5vRO4zxO8FZCZB1E0ZAQ18orwRBwZD",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4064,
+        128
+      ],
+      "id": "117ab2a3-5988-4a59-89d7-039ddef33730",
+      "name": "Edit Fields Thiết Bị y Tế (hinh)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7ad2730-1e70-4353-b302-f1cbefb1296b",
+              "name": "fb_post_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "ce51077d-de89-46ba-938b-31ecb9ca3664",
+              "name": "fb_token",
+              "value": "EAAb4dURZAzeYBQtZC4MBXL6X69fZA1VmiTkQGwrjuj7VGY2j86J6YmfXpyaSu8cMaFinpp9FPYWjSg7teKZBI9EkQ3EmNsGJlELydz4eT4a22dVvgYfLi0B1oqaseaNUlaMthsefvkK06VGhO8LqoDgnLQLOXJlrjEWpcqqFl8KuoDhHrI8hxXeSddpYGIIaAYZCZCuW0ZD",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4064,
+        1568
+      ],
+      "id": "fbd5fed5-b794-4797-b692-1406dd9e7e24",
+      "name": "Edit Fields Thiết Bị y Tế(video)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7ad2730-1e70-4353-b302-f1cbefb1296b",
+              "name": "fb_post_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "ce51077d-de89-46ba-938b-31ecb9ca3664",
+              "name": "fb_token",
+              "value": "EAAb4dURZAzeYBQrorZB4OeATVhfjWKZAhVI7X54fiW9pHpob2W3hAOV1rcBIS6zHLCj1cKzzWkbRp7xvMi4Sdli2ilvExw4Q9lBfmSsbAaGDmTablu9aRt2kavUxyayzGDDCAWbrpbDkevB6YiUfQLCKjeztGExsXAZC8wkbNDZCWX7ePWCsotHlyYXRuSLhVh7wXn1O0",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4064,
+        1840
+      ],
+      "id": "09b57b3d-8b55-4ba9-836d-a5eb975aaa0c",
+      "name": "Edit Fields Dụng Cụ y Tế (video)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/me/photos",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQl9H4Qa4JShM8DCapm2hoB7odODcYCZBgV44hi6biGNjOsX0KmkUuf1n1NSYO94FixJ8X7mnLcORl2ktZB1B3ZB1Eeba6ZCZAjczfQQKy9ZAVuqbjEFMw75fwSdZB0Sxvch41mxzkSZAVUaW54dLHFmBRZBps4YAKJGhNlj8YCPlMNaXNf2s4yV3n0dsjn3Qh"
+            },
+            {
+              "name": "published",
+              "value": "false"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3072,
+        1456
+      ],
+      "id": "cc304859-fdc7-48a7-9d67-8f9a39d9e1a9",
+      "name": "Upload Ẩn Thiết Bị Y Tế 1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/me/feed",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQl9H4Qa4JShM8DCapm2hoB7odODcYCZBgV44hi6biGNjOsX0KmkUuf1n1NSYO94FixJ8X7mnLcORl2ktZB1B3ZB1Eeba6ZCZAjczfQQKy9ZAVuqbjEFMw75fwSdZB0Sxvch41mxzkSZAVUaW54dLHFmBRZBps4YAKJGhNlj8YCPlMNaXNf2s4yV3n0dsjn3Qh"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": {{ JSON.stringify($json.final_caption) }},\n  \"attached_media\": {{ JSON.stringify($json.attached_media) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3008,
+        1312
+      ],
+      "id": "e54eb33b-f78d-4ef7-ae67-683f15ba5716",
+      "name": "upload hinh Thiết Bị Y Tế 1",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/me/photos",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQs5lyOdXhuU1qJHUxXIUTwMczczsMBSG2kLIeQLQIyqULQx0mPgyb4hewf7ZCE3bRd3X9ULB6JbZCNhXEcNnpHdjkZAfO1KZAahRSqlpWKVmn7vFxmqYxJud4VMrE0YqolmkI7dMEUBEZBtVi4glDbVY2ZClUcvxJeQQXFFx7hz59yLFHrJQ0XGc9N"
+            },
+            {
+              "name": "published",
+              "value": "false"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3088,
+        976
+      ],
+      "id": "a4f5fe42-96a5-48fe-a4a9-ead8d9d46ecf",
+      "name": "Upload Ẩn Công Ty "
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/me/feed",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQs5lyOdXhuU1qJHUxXIUTwMczczsMBSG2kLIeQLQIyqULQx0mPgyb4hewf7ZCE3bRd3X9ULB6JbZCNhXEcNnpHdjkZAfO1KZAahRSqlpWKVmn7vFxmqYxJud4VMrE0YqolmkI7dMEUBEZBtVi4glDbVY2ZClUcvxJeQQXFFx7hz59yLFHrJQ0XGc9N"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": {{ JSON.stringify($json.final_caption) }},\n  \"attached_media\": {{ JSON.stringify($json.attached_media) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2992,
+        832
+      ],
+      "id": "901b6676-2075-456f-8c39-a29ea8ef84f1",
+      "name": "upload hinh Công Ty ",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/1222352041220136/videos",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQl9H4Qa4JShM8DCapm2hoB7odODcYCZBgV44hi6biGNjOsX0KmkUuf1n1NSYO94FixJ8X7mnLcORl2ktZB1B3ZB1Eeba6ZCZAjczfQQKy9ZAVuqbjEFMw75fwSdZB0Sxvch41mxzkSZAVUaW54dLHFmBRZBps4YAKJGhNlj8YCPlMNaXNf2s4yV3n0dsjn3Qh"
+            },
+            {
+              "name": "published",
+              "value": "true"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('Get Media URL').item.json.caption }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2848,
+        2128
+      ],
+      "id": "e73cfcb7-0830-48d3-8535-e38b11c87e34",
+      "name": "upload video Thiết Bị Y Tế 1",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/104234057999852/videos",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "access_token",
+              "value": "EAAb4dURZAzeYBQs5lyOdXhuU1qJHUxXIUTwMczczsMBSG2kLIeQLQIyqULQx0mPgyb4hewf7ZCE3bRd3X9ULB6JbZCNhXEcNnpHdjkZAfO1KZAahRSqlpWKVmn7vFxmqYxJud4VMrE0YqolmkI7dMEUBEZBtVi4glDbVY2ZClUcvxJeQQXFFx7hz59yLFHrJQ0XGc9N"
+            },
+            {
+              "name": "published",
+              "value": "true"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('Get Media URL').item.json.caption }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3104,
+        2128
+      ],
+      "id": "f8d2180a-ad47-415d-bc9e-c63ffca405d3",
+      "name": "upload video Công Ty ",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7ad2730-1e70-4353-b302-f1cbefb1296b",
+              "name": "fb_post_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "ce51077d-de89-46ba-938b-31ecb9ca3664",
+              "name": "fb_token",
+              "value": "EAAb4dURZAzeYBQl9H4Qa4JShM8DCapm2hoB7odODcYCZBgV44hi6biGNjOsX0KmkUuf1n1NSYO94FixJ8X7mnLcORl2ktZB1B3ZB1Eeba6ZCZAjczfQQKy9ZAVuqbjEFMw75fwSdZB0Sxvch41mxzkSZAVUaW54dLHFmBRZBps4YAKJGhNlj8YCPlMNaXNf2s4yV3n0dsjn3Qh",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4064,
+        1120
+      ],
+      "id": "819ed39b-f81c-4cde-a043-5e76c62633aa",
+      "name": "Edit Fields Thiết Bị Y Tế 1 (video)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7ad2730-1e70-4353-b302-f1cbefb1296b",
+              "name": "fb_post_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "ce51077d-de89-46ba-938b-31ecb9ca3664",
+              "name": "fb_token",
+              "value": "EAAb4dURZAzeYBQs5lyOdXhuU1qJHUxXIUTwMczczsMBSG2kLIeQLQIyqULQx0mPgyb4hewf7ZCE3bRd3X9ULB6JbZCNhXEcNnpHdjkZAfO1KZAahRSqlpWKVmn7vFxmqYxJud4VMrE0YqolmkI7dMEUBEZBtVi4glDbVY2ZClUcvxJeQQXFFx7hz59yLFHrJQ0XGc9N",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4064,
+        1328
+      ],
+      "id": "30e6a9a0-8235-40f9-9644-b966be81e0f5",
+      "name": "Edit FieldsCông Ty (video)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7ad2730-1e70-4353-b302-f1cbefb1296b",
+              "name": "fb_post_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "ce51077d-de89-46ba-938b-31ecb9ca3664",
+              "name": "fb_token",
+              "value": "EAAMzyT84iH0BQaxjkvOsZB4J9tQQp1Vx27cXIyj2FYcLW1ZCGM4CLPqZARv8NufR6n1KlaUtMxRO7jolvwB6Y5j9BE1pZAHvtnBZCDUh7aiSzhloB37SXUrVxhsGd4VNZC5nfWAlZALkbx5ZB33fH0nJQMrFJgZBTxuZAUWQg18lsRNjwpZBp1vYZAMrCUBb58fEwXbsjtfQ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4064,
+        704
+      ],
+      "id": "355a27ea-478b-41a3-8f1b-525e6303e415",
+      "name": "Edit Fields  Thiết Bị Y Tế 1 (hinh)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7ad2730-1e70-4353-b302-f1cbefb1296b",
+              "name": "fb_post_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "ce51077d-de89-46ba-938b-31ecb9ca3664",
+              "name": "fb_token",
+              "value": "EAAMzyT84iH0BQUoj7fvVFu1UKsun5gaYc1oO6z9WMFSFvznG0ZBhMw6Mom97cj0Nqm9VmDEZCTRKi6xuRy5CFQl3dquUcWpw8dfB1mf8K5gEfNZAPJVtOCatBxwp0ZAyZBQylP8AFAWZBnqKeAHV88GwOkfMb6dUz3KH4s5Ge7HlIktBGPGkZA59WKUxzesZB7ULpNAZD",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4080,
+        416
+      ],
+      "id": "c8a1072e-3126-43e7-b770-28c50ff5ea72",
+      "name": "Edit Fields Công Ty (hinh)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check Lịch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Media URL": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upload video Dụng Cụ Y Tế ": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields Dụng Cụ y Tế (video)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "IF Kiểm Tra Lỗi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Phần Loại": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "tải video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tải video": {
+      "main": [
+        [
+          {
+            "node": "upload video Thiết Bị Y Tế 1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "upload video Công Ty ",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "upload video Thiết Bị Y Tế ",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "upload video Dụng Cụ Y Tế ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Gộm ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tải Từng Hình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Kiểm Tra Lỗi": {
+      "main": [
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If Phần Loại",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tải Từng Hình": {
+      "main": [
+        [
+          {
+            "node": "Upload Ẩn Thiết Bị Y Tế 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upload video Thiết Bị Y Tế ": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields Thiết Bị y Tế(video)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gộm ID": {
+      "main": [
+        [
+          {
+            "node": "upload hinh Thiết Bị Y Tế 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Gộm ID1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tải Từng Hình1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tải Từng Hình1": {
+      "main": [
+        [
+          {
+            "node": "Upload Ẩn Công Ty ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gộm ID1": {
+      "main": [
+        [
+          {
+            "node": "upload hinh Công Ty ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [
+          {
+            "node": "Gộm ID2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tải Từng Hình2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tải Từng Hình2": {
+      "main": [
+        [
+          {
+            "node": "Upload Ẩn Thiết Bị Y Tế",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gộm ID2": {
+      "main": [
+        [
+          {
+            "node": "upload hinh Thiết BI Y Tế",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Ẩn Thiết Bị Y Tế": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items3": {
+      "main": [
+        [
+          {
+            "node": "Gộm ID3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tải Từng Hình3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tải Từng Hình3": {
+      "main": [
+        [
+          {
+            "node": "Upload Ẩn Dụng Cụ Y Tế1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Ẩn Dụng Cụ Y Tế1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gộm ID3": {
+      "main": [
+        [
+          {
+            "node": "upload hinh Dụng Cụ Y Tế",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Media URL album": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get Media URL album",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Media URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upload hinh Thiết BI Y Tế": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields Thiết Bị y Tế (hinh)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upload hinh Dụng Cụ Y Tế": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields Dụng Cụ y Tế(hinh)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Lịch": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Dụng Cụ y Tế(hinh)": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'comemt' (Chính)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Thiết Bị y Tế (hinh)": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'comemt' (Chính)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Thiết Bị y Tế(video)": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'comemt' (Chính)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Dụng Cụ y Tế (video)": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'comemt' (Chính)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Ẩn Thiết Bị Y Tế 1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upload hinh Thiết Bị Y Tế 1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields  Thiết Bị Y Tế 1 (hinh)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Ẩn Công Ty ": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upload hinh Công Ty ": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields Công Ty (hinh)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upload video Thiết Bị Y Tế 1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields Thiết Bị Y Tế 1 (video)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upload video Công Ty ": {
+      "main": [
+        [
+          {
+            "node": "Edit FieldsCông Ty (video)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Thiết Bị Y Tế 1 (video)": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'comemt' (Chính)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit FieldsCông Ty (video)": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'comemt' (Chính)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields  Thiết Bị Y Tế 1 (hinh)": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'comemt' (Chính)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Công Ty (hinh)": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'comemt' (Chính)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "5fd98484-174a-40d5-b238-98e5caeb9188",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8cd9b3f76a8fed8b2eacc9eb6f1d6762be863813188a494bfe76fd8b617dc430"
+  },
+  "id": "qUAynM2Shgx7tcVtn5d3A",
+  "tags": []
+}
